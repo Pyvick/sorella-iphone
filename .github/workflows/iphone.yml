@@ -1,0 +1,40 @@
+name: iPhone
+on:
+  workflow_dispatch:
+    inputs:
+      web:
+        description: Web que se mira
+        default: https://trainwithsorella.pages.dev
+permissions:
+  contents: write
+jobs:
+  mirar:
+    name: ${{ matrix.equipo }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: iphone-17, mac: xcode-27, equipo: iPhone 17 }
+          - { n: iphone-18-pro-max, mac: xcode-27, equipo: iPhone 18 Pro Max }
+          - { n: iphone-17e, mac: xcode-27, equipo: iPhone 17e }
+          - { n: iphone-17-pro-ios-26, mac: macos-26, equipo: iPhone 17 Pro }
+          - { n: iphone-16-ios-26, mac: macos-26, equipo: iPhone 16 }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo safaridriver --enable || true
+      - run: python3 mirar.py
+        env:
+          WEB: ${{ inputs.web }}
+          EQUIPO: ${{ matrix.equipo }}
+      - name: Guardar las capturas
+        if: always()
+        run: |
+          git config user.name pruebas
+          git config user.email pruebas@users.noreply.github.com
+          git checkout -q --orphan ${{ matrix.n }}
+          git reset -q
+          git add -f salida
+          git commit -qm "${{ matrix.equipo }}"
+          git push -qf origin ${{ matrix.n }}
