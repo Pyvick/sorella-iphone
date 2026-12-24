@@ -5,6 +5,9 @@ on:
       web:
         description: Web que se mira
         default: https://trainwithsorella.pages.dev
+      parches:
+        description: Con los cambios que todavía no están online (no, para mirar la web tal cual)
+        default: si
 permissions:
   contents: write
 jobs:
@@ -13,10 +16,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --break-system-packages playwright pillow && playwright install --with-deps webkit
+      - run: pip install --break-system-packages playwright pillow opencv-python-headless && playwright install --with-deps webkit
       - run: python3 motor.py
         env:
           WEB: ${{ inputs.web }}
+          PARCHES: ${{ inputs.parches }}
       - name: Guardar las capturas
         if: always()
         run: |
