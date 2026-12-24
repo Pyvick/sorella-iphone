@@ -35,7 +35,7 @@ FIN = {'6DxW1Y': [c('Where do you study?', 'FIU'), c('Are you 18 or older?', 'Ye
 
 def mirar(b, n, w, h):
     d = info[n] = {'fallas': [], 'consola': []}
-    x = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, is_mobile=True, has_touch=True, user_agent=UA, locale='en-US', timezone_id='America/New_York'); parchar(x)
+    x = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=3, is_mobile=True, has_touch=True, user_agent=UA, locale='en-US', timezone_id='America/New_York'); parchar(x)
     p = x.new_page(); p.set_default_timeout(int(os.environ.get('ESPERA', '12000')))
     p.on('console', lambda m: m.type == 'error' and d['consola'].append(m.text[:200])); p.on('pageerror', lambda e: d['consola'].append('error ' + str(e)[:200]))
     f = lambda: p.frame_locator('#form iframe')
@@ -67,7 +67,7 @@ def mirar(b, n, w, h):
     paso('13-club', lambda: ir('/sorella/fiu-rugby'), lambda: mide('13-club'))
     x.close()
     if n == '402':
-        x = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, is_mobile=True, has_touch=True, user_agent=UA, color_scheme='dark'); parchar(x); p = x.new_page()
+        x = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=3, is_mobile=True, has_touch=True, user_agent=UA, color_scheme='dark'); parchar(x); p = x.new_page()
         for k, r in (('14-oscuro-portada', '/'), ('14-oscuro-encuesta', '/survey')): paso(k, lambda: ir(r), lambda: foto(k))
         x.close()
         # el paso de una página a otra, cuadro por cuadro
@@ -89,9 +89,9 @@ with sync_playwright() as pw:
     b.close()
 for k, fs in hojas.items():  # una hoja por pantalla con todos los tamaños, y la página entera cortada en columnas
     I = [Image.open(a).convert('RGB') for a in fs]
-    if k.endswith('-entera'): I = [I[0].crop((0, y, I[0].width, min(y + 2300, I[0].height))) for y in range(0, I[0].height, 2300)]
+    if k.endswith('-entera'): I = [I[0].crop((0, y, I[0].width, min(y + 3450, I[0].height))) for y in range(0, I[0].height, 3450)]
     if k.startswith('16-mac'): I = [I[0].crop((0, y, I[0].width, min(y + 1640, I[0].height))) for y in range(0, I[0].height, 1640)]
-    I = [i.crop((0, 0, i.width, min(i.height, 2600))) for i in I]
+    I = [i.crop((0, 0, i.width, min(i.height, 3900))) for i in I]
     S = Image.new('RGB', (sum(i.width for i in I) + 24 * (len(I) - 1), max(i.height for i in I)), '#444'); q = 0
     for i in I: S.paste(i, (q, 0)); q += i.width + 24
     S.save(f'{OUT}/{k}.jpg', quality=86); [os.remove(a) for a in fs]
