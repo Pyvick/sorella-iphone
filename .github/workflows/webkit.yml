@@ -1,0 +1,29 @@
+name: WebKit
+on:
+  workflow_dispatch:
+    inputs:
+      web:
+        description: Web que se mira
+        default: https://trainwithsorella.pages.dev
+permissions:
+  contents: write
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --break-system-packages playwright pillow && playwright install --with-deps webkit
+      - run: python3 motor.py
+        env:
+          WEB: ${{ inputs.web }}
+      - name: Guardar las capturas
+        if: always()
+        run: |
+          git config user.name pruebas
+          git config user.email pruebas@users.noreply.github.com
+          git checkout -q --orphan webkit
+          git reset -q
+          git add -f salida
+          git commit -qm "WebKit"
+          git push -qf origin webkit
