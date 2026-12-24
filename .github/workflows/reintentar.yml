@@ -1,0 +1,16 @@
+name: Reintentar
+# GitHub a veces no tiene Macs libres y cancela la prueba a los 15 minutos. Esto la vuelve a pedir hasta que le toca una.
+on:
+  workflow_run:
+    workflows: [iPhone]
+    types: [completed]
+permissions:
+  actions: write
+jobs:
+  otra-vez:
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 14
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 45 && gh run rerun ${{ github.event.workflow_run.id }} --failed --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
