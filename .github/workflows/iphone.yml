@@ -17,8 +17,8 @@ jobs:
           - { n: iphone-17, mac: xcode-27, equipo: iPhone 17 }
           - { n: iphone-18-pro-max, mac: xcode-27, equipo: iPhone 18 Pro Max }
           - { n: iphone-17e, mac: xcode-27, equipo: iPhone 17e }
-          - { n: iphone-17-pro-ios-26, mac: macos-26, equipo: iPhone 17 Pro }
-          - { n: iphone-16-ios-26, mac: macos-26, equipo: iPhone 16 }
+          - { n: iphone-17-pro-ios-26, mac: macos-26-intel, equipo: iPhone 17 Pro }
+          - { n: iphone-16-ios-26, mac: macos-26-intel, equipo: iPhone 16 }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 30
     steps:
