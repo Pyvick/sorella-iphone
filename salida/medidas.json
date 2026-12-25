@@ -1,0 +1,119 @@
+{
+ "web": "https://trainwithsorella.pages.dev",
+ "equipo": "iPhone 17 Pro Max",
+ "pasos": {
+  "la postulación entera, sin mandarla": true,
+  "la encuesta entera, sin mandarla": false,
+  "un toque lleva a embajadoras": true,
+  "compartir al terminar la postulación": true,
+  "compartir al terminar la encuesta": true,
+  "dos cargas seguidas": true
+ },
+ "fallas": [
+  "6 zip: escribió \"33174\" y no se lee. Se leía: Aiier 8 pm | None of these | What zip code do you live in during | the semester? * | So we know which gyms are close to you. | On campus it's 33174 at FIU and 33146 at | UM. | If it cost about $59 a month, would | you join? * | The gym would set the final price. | Yes | Maybe | No | Next → | * | Who",
+  "la encuesta entera, sin mandarla: RuntimeError se tocó Next tres veces y no apareció \"Want us to message\". Se leía: Aiier 8 pm | None of these | What zip code do you live in during | the semester?* | So we know which gyms are close to you. | On campus it's 33174 at FIU and 33146 at | UM. | Please enter a value | If it cost about $59 a month, would | you join? | The gym would set the final price. | Yes | Maybe | No | Next → | * | Who's asking | Sorella is run by lan Tarnowski. In January | we're showing gyms in "
+ ],
+ "repetidos": [
+  "el campo de Your Instagram username, 2 toques",
+  "el campo de What zip code, 3 toques"
+ ],
+ "negro": {
+  "0 primera vez": 0,
+  "10 postulacion": 0,
+  "11 postulacion segunda": 0,
+  "12 nombre teclado": 0.006,
+  "12 nombre escrito": 0.005,
+  "13 usuario teclado": 0.005,
+  "13 usuario escrito": 0.005,
+  "14 postulacion tercera": 0,
+  "15 a quien teclado": 0.006,
+  "15 a quien escrito": 0.005,
+  "16 postulacion lista para mandar": 0,
+  "3 encuesta": 0,
+  "4 encuesta contestada": 0,
+  "5 encuesta segunda": 0,
+  "6 zip teclado": 0,
+  "6 zip escrito": 0,
+  "7 encuesta segunda contestada": 0,
+  "8 encuesta tercera": 0,
+  "falla la encuesta entera, sin mandarla": 0,
+  "1 portada": 0,
+  "2 embajadoras": 0,
+  "17 candidata final": 0,
+  "17 candidata menu de compartir": 0.0,
+  "17 candidata después de copiar": 0,
+  "18 encuesta final": 0,
+  "18 encuesta menu de compartir": 0.0,
+  "18 encuesta después de copiar": 0,
+  "carga 1": [
+   "10s 1.00",
+   "14s 0.00",
+   "18s 0.00"
+  ],
+  "carga 2": [
+   "10s 0.00",
+   "15s 0.00",
+   "20s 0.00"
+  ]
+ },
+ "cargas": {
+  "/ambassadors": 53,
+  "/s/ana-prue": 18,
+  "/": 19,
+  "copia /ambassadors": 28,
+  "copia /s/ana-prue": 27
+ },
+ "teclado": {
+  "12 nombre": {
+   "abierto": true,
+   "agranda": 1.0,
+   "el campo queda en": 286,
+   "cierra": "tocando el borde"
+  },
+  "13 usuario": {
+   "abierto": false,
+   "agranda": 1.01,
+   "el campo queda en": 286,
+   "cierra": "tocando el borde"
+  },
+  "15 a quien": {
+   "abierto": true,
+   "agranda": 1.0,
+   "el campo queda en": 259,
+   "cierra": "tocando el borde"
+  },
+  "6 zip": {
+   "abierto": false,
+   "agranda": 1.0,
+   "el campo queda en": 214,
+   "cierra": "tocando el borde"
+  }
+ },
+ "compartir": {
+  "17 candidata": {
+   "menú": "9:41 | Got it, Ana. This is | your survey link | You wrote \"My roommate and my | dance team.\" Send it to them first, | one at a time if you can. Save your big | group chats for the week of January 11, | when everyone's back. | When a friend answers and leaves her | name, she counts as yours if she joins. | Share my link | Would you go to this with me? They're | trying to get a women-only gym near | campus to do a student membership, | NAdln aAAhinata | h- | afthainamid | AI | Would you go to thi",
+   "copiado": "Would you go to this with me? They’re trying to get a women-only gym near campus to do a student membership, and I’m applying to be one of their paid ambassadors. It takes a minute and it’d really help me. https://trainwithsorella.com/s/ana-prue",
+   "trae el link": true,
+   "después": "9:41 | Got it, Ana. This is | your survey link | You wrote \"My roommate and my | dance team.\" Send it to them first, | one at a time if you can. Save your big | group chats for the week of January 11, | when everyone's back. | When a friend answers and leaves her | name, she counts as yours if she j"
+  },
+  "18 encuesta": {
+   "menú": "15 | 9:41 | 2 | Done, thank you. | Who'd go with you? | We're counting the answers on | January 18. The area with the most | is where we'll try to get a gym first. | Send it to her | Would you go to this with me? They're | trying to get a women-only gym near | campus to do a student membership | and need to know who'd join. It takes a | minute. trainwithsorella.com/ | s/ana-prue/2 | Copy link | AI | Would you go to this with me? They're trying t... | Reminders | More | Сoру | Save to Files | stu",
+   "copiado": "Would you go to this with me? They’re trying to get a women-only gym near campus to do a student membership and need to know who’d join. It takes a minute. https://trainwithsorella.com/s/ana-prue/2",
+   "trae el link": true,
+   "después": "15 | 9:41 | 2 | Done, thank you. | Who'd go with you? | We're counting the answers on | January 18. The area with the most | is where we'll try to get a gym first. | Send it to someone else | Would you go to this with me? They're | trying to get a women-only gym near | campus to do a student members"
+  }
+ },
+ "toques": 34,
+ "ios": "26.5",
+ "axe": "v2.3.0-dirty",
+ "arranca arriba": {
+  "10 postulacion": true,
+  "11 postulacion segunda": true,
+  "14 postulacion tercera": true,
+  "5 encuesta segunda": true,
+  "2 embajadoras": true
+ },
+ "gestos cortados": 4,
+ "toques cortados": 1,
+ "minutos": 36.4
+}

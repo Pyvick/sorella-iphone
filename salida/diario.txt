@@ -1,0 +1,82 @@
+   365  Command '('xcrun', 'simctl', 'spawn', 'C8785561-D031-4F98-AB0C-0FDB91D7AC4B', 'defaults', 'write', 'com.apple.keyboard.preferences', 'DidShowContinuousPathIntroduction', '-bool', 'true')' timed out after 60 seconds
+   404  teclado de la compu axe settings set --hardware-keyboard: Error: CoreDevice timed out during device info appearance.
+
+   404  prendido 26.5 C8785561-D031-4F98-AB0C-0FDB91D7AC4B
+   404  axe v2.3.0-dirty
+   509  se lee 9:41 | L | sorella | Privacy | What happens with what you tell us, and | how to get it deleted. | What we ask for | The survey asks where you study, when you | could go, your zip code and whether you'd | join at the price we have in mind. We only | ask for your name and one way to reach you | if you
+   509  == la postulación entera, sin mandarla
+   605  toca Apply en 221 385
+   738  toca FIU (Where do you study) en 71 489
+   800  toca Yes (Are you 18) en 73 687
+   845  desliza 210 y se movió 200
+   845  toca Yes (Are you authorized) en 73 720
+   882  desliza 430 y se movió 420
+   882  toca Next en 92 453
+   902  toca el campo de First and last name en 109 207
+   944  toca afuera, para cerrar el teclado en 433 287
+   965  toca Instagram (How should we) en 101 476
+   988  toca el campo de Your Instagram username en 109 625
+  1032  toca el campo de Your Instagram username en 109 287
+  1075  toca afuera, para cerrar el teclado en 433 287
+  1094  toca Next en 92 343
+  1115  toca el campo de Who would you tell first en 110 320
+  1143  toca afuera, para cerrar el teclado en 433 287
+  1172  desliza 323 y se movió 314
+  1187  desliza 325 y se movió 314
+  1192  el gesto se cortó axe swipe --start-x 431: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1202  desliza 326 y se movió 186
+  1218  desliza 326 y se movió 459
+  1228  desliza 224 y se movió 214
+  1238  desliza 330 y se movió 242
+  1247  desliza 430 y se movió 40
+  1257  desliza 430 y se movió 0
+  1266  desliza -430 y se movió -413
+  1284  desliza -399 y se movió -456
+  1297  desliza -334 y se movió -320
+  1303  el gesto se cortó axe swipe --start-x 431: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1309  desliza -399 y se movió -550
+  1309  toca Yes (Would you make) en 73 497
+  1327  == la encuesta entera, sin mandarla
+  1354  toca Yes (Would you be interested) en 73 656
+  1371  el gesto se cortó axe swipe --start-x 431: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1375  desliza 430 y se movió 161
+  1375  toca FIU (Where do you study) en 71 692
+  1396  desliza 430 y se movió 413
+  1396  toca Yes (Are you a woman) en 73 525
+  1412  toca Next en 92 631
+  1424  toca Midday (11 to 2) (When could you) en 121 293
+  1441  toca Afternoons (2 to 5) (When could you) en 135 341
+  1462  desliza 329 y se movió 318
+  1473  desliza 326 y se movió 313
+  1487  desliza 329 y se movió 315
+  1499  desliza 330 y se movió 231
+  1503  el gesto se cortó axe swipe --start-x 431: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1511  desliza 430 y se movió 40
+  1523  desliza 430 y se movió 0
+  1535  desliza -430 y se movió -420
+  1549  desliza -392 y se movió -381
+  1560  desliza -77 y se movió -68
+  1560  toca el campo de What zip code en 110 214
+  1573  toca el campo de What zip code en 110 214
+  1612  toca el campo de What zip code en 110 214
+  1634  toca afuera, para cerrar el teclado en 433 287
+  1649  toca Maybe (If it cost about) en 87 510
+  1679  toca Next en 92 614
+  1756  toca Next en 92 634
+  1841  toca Next en 92 634
+  1930  FALLA la encuesta entera, sin mandarla: RuntimeError se tocó Next tres veces y no apareció "Want us to message". Se leía: Aiier 8 pm | None of these | What zip code do you live in during | the semester?* | So we know which gyms are close to you. | On campus it's 33174 at FIU and 33146 at | UM. | Please enter a value | If it cost about $59 a month, would | you join? | The gym would set the final price. | Yes | Maybe | No | Next → | * | Who's asking | Sorella is run by lan Tarnowski. In January | we're showing gyms in 
+  1938  == un toque lleva a embajadoras
+  1965  toca Become an ambassador en 220 535
+  1971  el toque se cortó axe tap -x 220: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1990  == compartir al terminar la postulación
+  2029  toca Share my link en 220 436
+  2066  toca Copy en el menú en 74 869
+  2082  == compartir al terminar la encuesta
+  2118  toca Send it to her en 220 301
+  2129  toca Copy en el menú en 74 869
+  2139  == dos cargas seguidas
