@@ -1,0 +1,244 @@
+{
+ "web": "https://trainwithsorella.pages.dev",
+ "equipo": "iPhone 17 Pro",
+ "fallas": [
+  "Yes 1, elemento: RuntimeError {\"value\":{\"error\":\"click intercepted\",\"message\":\"\",\"stacktrace\":\"\"}}",
+  "FIU 1, dedo: tocó otra cosa, en 29 95 de verdad",
+  "FIU 1, elemento: RuntimeError {\"value\":{\"error\":\"click intercepted\",\"message\":\"\",\"stacktrace\":\"\"}}",
+  "Yes 2, elemento: RuntimeError {\"value\":{\"error\":\"click intercepted\",\"message\":\"\",\"stacktrace\":\"\"}}",
+  "pasa a la pantalla 2: no pasó",
+  "i teclado: IndexError list index out of range",
+  "FIU 1, elemento: RuntimeError {\"value\":{\"error\":\"click intercepted\",\"message\":\"\",\"stacktrace\":\"\"}}",
+  "Yes 1, elemento: RuntimeError {\"value\":{\"error\":\"click intercepted\",\"message\":\"\",\"stacktrace\":\"\"}}",
+  "Yes 2, elemento: RuntimeError {\"value\":{\"error\":\"click intercepted\",\"message\":\"\",\"stacktrace\":\"\"}}",
+  "k postulacion: IndexError list index out of range"
+ ],
+ "toques": {
+  "Become an ambassador": "dedo, cayó en 201 468 de verdad, pedido en 201 468",
+  "Apply": "dedo, cayó en 201 308 de verdad, pedido en 201 308",
+  "pregunta 4": "script, cayó en 0 0 de script, pedido en 201 321",
+  "Yes 1": "script, cayó en 0 0 de script, pedido en 32 303",
+  "FIU 1": "script, cayó en 0 0 de script, pedido en 29 105",
+  "Yes 2": "script, cayó en 0 0 de script, pedido en 32 536",
+  "Next 1": "script, cayó en 0 0 de script, pedido en 51 689",
+  "privacy": "script, cayó en 0 0 de script, pedido en 236 321",
+  "volver": "script, cayó en 0 0 de script, pedido en 121 214",
+  "Share my link": "script, cayó en 0 0 de script, pedido en 201 398"
+ },
+ "tardo en verse": {
+  "1-portada": 25,
+  "2-embajadoras": 21,
+  "3-pago": 23,
+  "4-formulario": 19,
+  "5-quien": 27,
+  "6-encuesta": 22,
+  "7-privacidad": 17,
+  "8-link-de-club": 17,
+  "9-oscuro-portada": 14,
+  "9-oscuro-encuesta": 21
+ },
+ "ios": "26.5",
+ "modelos": [
+  "iPhone 17 Pro",
+  "iPhone 17 Pro Max",
+  "iPhone 17e",
+  "iPhone 17",
+  "iPhone 16 Pro",
+  "iPhone 16 Pro Max",
+  "iPhone 16e",
+  "iPhone 16",
+  "iPhone 16 Plus",
+  "iPhone 15 Pro",
+  "iPhone 15 Pro Max",
+  "iPhone 15",
+  "iPhone 15 Plus",
+  "iPhone 14 Pro",
+  "iPhone 14 Pro Max",
+  "iPhone 14",
+  "iPhone 14 Plus",
+  "iPhone 13 Pro",
+  "iPhone 13 Pro Max",
+  "iPhone 13",
+  "iPhone 13 mini",
+  "iPhone 12 Pro",
+  "iPhone 12 Pro Max",
+  "iPhone 12",
+  "iPhone 12 mini",
+  "iPhone 11 Pro",
+  "iPhone 11 Pro Max",
+  "iPhone 11"
+ ],
+ "calibracion": {
+  "pedido": [
+   201,
+   155
+  ],
+  "bajó": "201 155",
+  "click": "201 155 de verdad"
+ },
+ "portada": {
+  "ancho": 402,
+  "club": null,
+  "alto": 714,
+  "ruta": "/",
+  "letra": true,
+  "formulario": null,
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "tiene que ser true": {
+  "pasa a embajadoras": true,
+  "se ve el formulario": true,
+  "final de embajadora": true,
+  "el link lleva a la amiga": true,
+  "la barra queda en la vuelta que sigue": true,
+  "ofrece ser embajadora": true,
+  "queda el club": true,
+  "se abre la pregunta": true,
+  "pasa a la pantalla 2": false,
+  "abre privacidad": true
+ },
+ "despues de tocar Apply": {
+  "ancho": 402,
+  "club": null,
+  "alto": 714,
+  "ruta": "/ambassadors",
+  "letra": true,
+  "formulario": [
+   300,
+   769
+  ],
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "final embajadora": {
+  "ancho": 402,
+  "club": null,
+  "alto": 714,
+  "ruta": "/ambassadors",
+  "letra": true,
+  "formulario": [
+   20,
+   1319
+  ],
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "encuesta": {
+  "ancho": 402,
+  "club": null,
+  "alto": 714,
+  "ruta": "/s/ana-prue",
+  "letra": true,
+  "formulario": [
+   412,
+   785
+  ],
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "campos": [],
+ "final encuesta": {
+  "ancho": 402,
+  "club": null,
+  "alto": 714,
+  "ruta": "/s/ana-prue/2",
+  "letra": true,
+  "formulario": [
+   20,
+   760
+  ],
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "final de la que duda": {
+  "ancho": 402,
+  "club": null,
+  "alto": 714,
+  "ruta": "/s/ana-prue/2",
+  "letra": true,
+  "formulario": [
+   20,
+   1010
+  ],
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "club": {
+  "ancho": 402,
+  "club": "fiu-rugby",
+  "alto": 714,
+  "ruta": "/ambassadors",
+  "letra": true,
+  "formulario": [
+   4850,
+   745
+  ],
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "tras tocar Next": {
+  "ancho": 402,
+  "club": "fiu-rugby",
+  "alto": 714,
+  "ruta": "/survey",
+  "letra": true,
+  "formulario": [
+   -124,
+   845
+  ],
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "al volver sigue en la pagina 2": false,
+ "al volver": {
+  "ancho": 402,
+  "club": "fiu-rugby",
+  "alto": 714,
+  "ruta": "/survey",
+  "letra": true,
+  "formulario": [
+   -801,
+   845
+  ],
+  "seSalen": [],
+  "sobra": 0,
+  "visible": 714,
+  "compartir": true,
+  "transicion": true,
+  "zoom": 1
+ },
+ "boton de compartir": "Share my link"
+}
