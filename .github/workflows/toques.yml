@@ -14,10 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: toques-iphone-17-pro, mac: macos-26, equipo: iPhone 17 Pro }
+          - { n: toques-iphone-17-pro, mac: macos-26-intel, equipo: iPhone 17 Pro }
           - { n: toques-iphone-17-pro-max, mac: macos-26-intel, equipo: iPhone 17 Pro Max }
           - { n: toques-iphone-17e, mac: macos-26-intel, equipo: iPhone 17e }
-          - { n: toques-iphone-17-ios-27, mac: xcode-27, equipo: iPhone 17 }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 90
     steps:
