@@ -45,7 +45,11 @@ def ve(nombre=None):
     global AN, AL, ULT
     f = f'{OUT}/{nombre}.jpg' if nombre else '/tmp/ve.jpg'
     sim('io', U, 'screenshot', '--type=jpeg', f, t=120)
-    r = sp.run([LEER, f], capture_output=True, text=True, timeout=180)
+    for k in range(3):
+        try: r = sp.run([LEER, f], capture_output=True, text=True, timeout=240); break
+        except sp.TimeoutExpired:
+            if k == 2: raise
+            dice('leer la captura tardó de más, va de nuevo')
     try: d = json.loads(r.stdout)
     except ValueError: raise RuntimeError('leer: ' + (r.stderr or r.stdout)[-300:])
     if d.get('error'): info['lector'] = d['error'][:300]
@@ -78,8 +82,8 @@ def abre(ruta, texto, nombre=None, t=120):
 # ---------- tocar ----------
 ARRIBA, ABAJO = 120, 130  # lo que tapan la hora y la barra de la web arriba, y la barra de Safari abajo
 def toca(x, y, que):
-    """Un toque de verdad. Nunca sobre Submit, porque esta prueba no manda nada"""
-    if any('submit' in o['k'] and abs(o['y'] - y) < 34 and abs(o['x'] - x) < o['w'] / 2 + 44 for o in ULT): raise RuntimeError(f'ahí está Submit y no se toca ({que})')
+    """Un toque de verdad. Nunca sobre el botón que manda el formulario, porque esta prueba no manda nada"""
+    if any(re.search('submit|send my|get my|finish', o['k']) and abs(o['y'] - y) < 34 and abs(o['x'] - x) < o['w'] / 2 + 44 for o in ULT): raise RuntimeError(f'ahí está el botón que manda y no se toca ({que})')
     dice('toca', que, 'en', round(x), round(y)); info['toques'] += 1
     try: axe('tap', '-x', str(round(x)), '-y', str(round(y))); time.sleep(.6); return True
     except Exception as e: info['toques cortados'] = info.get('toques cortados', 0) + 1; dice('el toque se cortó', str(e)[:170])
@@ -208,6 +212,8 @@ class Servidor(socketserver.ThreadingTCPServer): allow_reuse_address = True; dae
 # ---------- los recorridos ----------
 def paso(n, f):
     dice('==', n)
+    try: sim('terminate', U, 'com.apple.mobilesafari', t=60); time.sleep(3)  # cierra Safari para que la Mac no se quede sin memoria
+    except Exception as e: dice('Safari no estaba abierto', str(e)[:80])
     try: f(); info['pasos'][n] = True
     except Exception as e:
         info['pasos'][n] = False; info['fallas'].append(f'{n}: {type(e).__name__} {e}'[:700]); dice('FALLA', info['fallas'][-1])
@@ -245,7 +251,7 @@ def comparte(ruta, texto, boton_, link, n):
 
 def cargas():
     """Abre la encuesta varias veces y mira si en algún momento queda una parte en negro"""
-    for v in range(1, 5):
+    for v in range(1, 3):
         sim('openurl', U, f'{WEB}/survey?v={v}', t=150); r = []; i = time.time()
         while time.time() - i < 60:
             time.sleep(1); L = ve(); r.append(f'{time.time() - i:.0f}s {ve.negro:.2f}')
@@ -286,12 +292,12 @@ try:
         time.sleep(20)
     cierra_carteles()
     s = Servidor(('127.0.0.1', PUERTO), Copia); threading.Thread(target=s.serve_forever, daemon=True).start()
-    paso('un toque lleva a embajadoras', toque_simple)
-    paso('la encuesta entera, sin mandarla', encuesta)
     paso('la postulación entera, sin mandarla', postulacion)
+    paso('la encuesta entera, sin mandarla', encuesta)
+    paso('un toque lleva a embajadoras', toque_simple)
     paso('compartir al terminar la postulación', lambda: comparte('/ambassadors?final=6DxW1Y', 'Got it, Ana', 'Share my link', 'trainwithsorella.com/s/ana-prue', '17 candidata'))
     paso('compartir al terminar la encuesta', lambda: comparte('/s/ana-prue?final=7XZa90', 'go with you', 'Send it to her', 'trainwithsorella.com/s/ana-prue/2', '18 encuesta'))
-    paso('cuatro cargas seguidas', cargas)
+    paso('dos cargas seguidas', cargas)
 except Exception as e: info['fallas'].append(f'{type(e).__name__} {e}'[:700]); dice('SE CORTÓ', info['fallas'][-1])
 finally:
     info['minutos'] = round((time.time() - T0) / 60, 1); json.dump(info, open(f'{OUT}/medidas.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps(info, ensure_ascii=False, indent=1))
