@@ -30,8 +30,8 @@ c = lambda t, v: {'title': t, 'answer': {'value': v}}
 FIN = {'6DxW1Y': [c('Where do you study?', 'FIU'), c('Are you 18 or older?', 'Yes'), c('Are you authorized to work in the US?', 'Yes'), c('First and last name', 'Ana Prueba'),
                   c('How should we reach you?', 'Instagram'), c('Your Instagram username', '@ana.prueba'), c('Who would you tell first?', 'My roommate and my dance team'),
                   c('Would you make videos too?', 'Yes'), c('Got one we can see?\n\nOptional. A link or your username is fine.', '@ana.videos')],
-       '7XZa90': [c('Would you be interested?', 'Yes'), c('Where do you study?', 'FIU'), c('Are you 18 or older?', 'Yes'), c('Want us to message you if a gym says yes?', 'Yes, on Instagram'),
-                  c('First and last name', 'Sol Prueba')]}
+       '7XZa90': [c('Would you be interested?', 'Yes'), c('Where do you study?', 'FIU'), c('Are you a woman 18 or older?', 'Yes'), c('If it cost about $59 a month, would you join?', 'Yes'),
+                  c('Want us to message you if a gym says yes?', 'Yes, on Instagram'), c('First and last name', 'Sol Prueba')]}
 
 def mirar(b, n, w, h):
     d = info[n] = {'fallas': [], 'consola': []}
@@ -49,7 +49,8 @@ def mirar(b, n, w, h):
         except Exception as e: d['fallas'].append(f'{k}: {type(e).__name__} {e}'[:300])
     def toca(q):  # como un dedo, en el medio de lo que se ve
         q.scroll_into_view_if_needed(); z = q.bounding_box(); p.touchscreen.tap(z['x'] + z['width'] / 2, z['y'] + z['height'] / 2); p.wait_for_timeout(300)
-    def fin(i): p.evaluate("([i,f])=>window.dispatchEvent(new MessageEvent('message',{origin:'https://tally.so',source:document.querySelector('#form iframe').contentWindow,data:JSON.stringify({event:'Tally.FormSubmitted',payload:{id:'prueba',respondentId:'prueba',formId:i,fields:f}})}))", [i, FIN[i]])
+    DUDA = [dict(x, answer={'value': 'Maybe'}) if '$59' in x['title'] else x for x in FIN['7XZa90']]  # la que duda del precio termina en otra pantalla
+    def fin(i, r=None): p.evaluate("([i,f])=>window.dispatchEvent(new MessageEvent('message',{origin:'https://tally.so',source:document.querySelector('#form iframe').contentWindow,data:JSON.stringify({event:'Tally.FormSubmitted',payload:{id:'prueba',respondentId:'prueba',formId:i,fields:f}})}))", [i, r or FIN[i]])
 
     for k, r in (('01-portada', '/'), ('02-embajadoras', '/ambassadors'), ('03-encuesta', '/survey'), ('04-privacidad', '/privacy'), ('05-no-existe', '/nada')):
         paso(k, lambda: ir(r), lambda: mide(k), lambda: foto(k), lambda: n == '402' and foto(k + '-entera', True))
@@ -61,9 +62,10 @@ def mirar(b, n, w, h):
          lambda: toca(f().get_by_role('button', name='Next')), 2500, lambda: f().locator('textarea:visible').first.fill('My roommate and my dance team'), lambda: toca(f().get_by_text('Yes', exact=True).first), 1200, lambda: mide('08-postulacion-3'), lambda: foto('08-postulacion-3'))
     paso('09-final-embajadora', lambda: ir('/ambassadors'), lambda: fin('6DxW1Y'), 2500, lambda: mide('09-final-embajadora'), lambda: foto('09-final-embajadora'))
     paso('10-pregunta', lambda: ir('/ambassadors'), lambda: p.locator('details summary').nth(3).tap(), 1200, lambda: foto('10-pregunta'))
-    paso('11-encuesta-2', lambda: ir('/survey?ref=ana.prueba'), lambda: toca(f().get_by_text('Yes', exact=True).nth(0)), lambda: toca(f().get_by_text('FIU', exact=True)), lambda: toca(f().get_by_text('Yes', exact=True).nth(1)),
+    paso('11-encuesta-2', lambda: ir('/s/ana-prue'), lambda: toca(f().get_by_text('Yes', exact=True).nth(0)), lambda: toca(f().get_by_text('FIU', exact=True)), lambda: toca(f().get_by_text('Yes', exact=True).nth(1)),
          lambda: toca(f().get_by_role('button', name='Next')), 2500, lambda: mide('11-encuesta-2'), lambda: foto('11-encuesta-2'))
-    paso('12-final-encuesta', lambda: ir('/survey?ref=ana.prueba'), lambda: fin('7XZa90'), 2500, lambda: mide('12-final-encuesta'), lambda: foto('12-final-encuesta', True))
+    paso('12-final-encuesta', lambda: ir('/s/ana-prue'), lambda: fin('7XZa90'), 2500, lambda: mide('12-final-encuesta'), lambda: foto('12-final-encuesta', True), lambda: d.__setitem__('link que manda', p.locator('.link .url b').inner_text()))
+    paso('12-final-duda', lambda: ir('/s/ana-prue'), lambda: fin('7XZa90', DUDA), 2500, lambda: mide('12-final-duda'), lambda: foto('12-final-duda', True))
     paso('13-club', lambda: ir('/sorella/fiu-rugby'), lambda: mide('13-club'))
     x.close()
     if n == '402':
