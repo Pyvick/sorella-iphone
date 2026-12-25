@@ -1,0 +1,84 @@
+   257  teclado de la compu axe settings set --hardware-keyboard: Error: CoreDevice timed out during device info appearance.
+
+   257  prendido 26.5 B3EC7AA3-C0CF-4B20-A091-63BEDDD2CB74
+   257  axe v2.3.0-dirty
+   325  se lee 9:41 | Start Page | Favorites | Suggestions | Customize your wallpaper and sections that | appear when creating new tabs. | Customize Start Page | Privacy Report | In the last seven days, Safari has | prevented 0 trackers from profiling you. | Edit | Q Search or enter website | -
+   325  == la postulación entera, sin mandarla
+   400  toca Apply en 200 373
+   489  toca Apply en 200 373
+   508  toca FIU (Where do you study) en 72 489
+   541  toca Yes (Are you 18) en 73 688
+   579  AXe estaba bloqueado, se borró el aviso
+   587  levantar el dedo axe touch -x 393: Error: The input was refused. No input was sent.
+
+   587  el gesto se cortó axe swipe --start-x 393: Error: Device input is quarantined; nothing was sent. Check the simulator, then delete /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/axe-hid-5
+   615  desliza 192 y se movió 24
+   619  el gesto se cortó axe swipe --start-x 393: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+   633  desliza 192 y se movió 69
+   636  el gesto se cortó axe swipe --start-x 393: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+   646  desliza 307 y se movió 134
+   646  toca Yes (Are you authorized) en 74 694
+   686  AXe estaba bloqueado, se borró el aviso
+   689  el gesto se cortó axe swipe --start-x 393: Error: Device input is quarantined; nothing was sent. Check the simulator, then delete /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/axe-hid-5
+   702  desliza 320 y se movió 310
+   702  toca Next en 82 537
+   727  toca el campo de First and last name en 109 207
+   802  toca afuera, para cerrar el teclado en 395 262
+   829  toca Instagram (How should we) en 100 440
+   872  toca el campo de Your Instagram username en 109 589
+   911  toca afuera, para cerrar el teclado en 395 262
+   937  toca Next en 92 307
+  1005  toca el campo de Who would you tell first en 109 319
+  1104  toca afuera, para cerrar el teclado en 395 262
+  1138  toca Yes (Would you make) en 74 492
+  1184  == la encuesta entera, sin mandarla
+  1269  toca Yes (Would you be interested) en 74 652
+  1310  el gesto se cortó axe swipe --start-x 393: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1322  desliza 192 y se movió 24
+  1326  AXe estaba bloqueado, se borró el aviso
+  1332  el gesto se cortó axe swipe --start-x 393: Error: Device input is quarantined; nothing was sent. Check the simulator, then delete /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/axe-hid-5
+  1346  desliza 192 y se movió 66
+  1350  el gesto se cortó axe swipe --start-x 393: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1366  desliza 261 y se movió 118
+  1366  toca FIU (Where do you study) en 72 641
+  1394  el gesto se cortó axe swipe --start-x 393: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1407  desliza 192 y se movió 82
+  1413  el gesto se cortó axe swipe --start-x 393: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1435  desliza 293 y se movió 93
+  1435  toca Yes (Are you a woman) en 74 712
+  1507  el gesto se cortó axe swipe --start-x 393: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1533  desliza 300 y se movió 110
+  1533  toca Next en 91 707
+  1593  toca Midday (11 to 2) (When could you) en 121 293
+  1706  toca Afternoons (2 to 5) (When could you) en 134 341
+  1737  toca el campo de What zip code en 111 648
+  1796  el gesto se cortó axe swipe --start-x 393: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1833  desliza -28 y se movió -14
+  1833  toca el campo de What zip code en 109 280
+  1900  toca afuera, para cerrar el teclado en 395 262
+  1903  el toque se cortó axe tap -x 395: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1925  toca Maybe (If it cost about) en 88 489
+  1977  toca Next en 92 593
+  2010  toca No, just count my answers (Want us to message) en 164 462
+  2084  == un toque lleva a embajadoras
+  2199  toca Become an ambassador en 200 531
+  2228  == compartir al terminar la postulación
+  2328  toca Share my link en 201 462
+  2338  el toque se cortó axe tap -x 201: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  2369  toca Copy en el menú en 68 787
+  2395  == compartir al terminar la encuesta
+  2530  toca Send it to her en 201 300
+  2541  el toque se cortó axe tap -x 201: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  2577  toca Copy en el menú en 68 787
+  2615  == dos cargas seguidas
