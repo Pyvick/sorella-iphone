@@ -1,0 +1,49 @@
+name: Toques
+on:
+  workflow_dispatch:
+    inputs:
+      web:
+        description: Web que se mira
+        default: https://trainwithsorella.pages.dev
+permissions:
+  contents: write
+jobs:
+  tocar:
+    name: ${{ matrix.n }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: toques-iphone-17-pro, equipo: iPhone 17 Pro }
+          - { n: toques-iphone-17-pro-max, equipo: iPhone 17 Pro Max }
+          - { n: toques-iphone-17e, equipo: iPhone 17e }
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar AXe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOMEBREW_NO_AUTO_UPDATE: 1
+        run: |
+          brew install cameroncooke/axe/axe || true
+          if ! command -v axe; then
+            mkdir -p /tmp/axe && cd /tmp/axe
+            gh release download -R cameroncooke/AXe -p '*universal.tar.gz' && tar xzf ./*.tar.gz && ls
+          fi
+          A=$(command -v axe || echo /tmp/axe/axe); file "$A"; "$A" --version; "$A" tap --help | head -40
+      - run: swiftc -O leer.swift -o /tmp/leer
+      - run: python3 tocar.py
+        env:
+          WEB: ${{ inputs.web }}
+          EQUIPO: ${{ matrix.equipo }}
+      - name: Guardar las capturas
+        if: always()
+        run: |
+          git config user.name pruebas
+          git config user.email pruebas@users.noreply.github.com
+          git checkout -q --orphan ${{ matrix.n }}
+          git reset -q
+          git add -f salida
+          git commit -qm "${{ matrix.n }}"
+          git push -qf origin ${{ matrix.n }}
