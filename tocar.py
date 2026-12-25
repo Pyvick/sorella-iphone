@@ -9,7 +9,7 @@ EQUIPO, OUT = os.environ.get('EQUIPO', 'iPhone 17 Pro'), os.environ.get('SALIDA'
 LEER, PUERTO, E = os.environ.get('LEER', '/tmp/leer'), int(os.environ.get('PUERTO', 8765)), 3  # los tres equipos dibujan a 3 por punto
 os.makedirs(OUT, exist_ok=True); T0 = time.time(); DIARIO = open(f'{OUT}/diario.txt', 'w')
 info = {'web': WEB, 'equipo': EQUIPO, 'pasos': {}, 'fallas': [], 'repetidos': [], 'negro': {}, 'cargas': {}, 'teclado': {}, 'compartir': {}, 'toques': 0}
-U = ''; AN, AL = 402, 874; ULT = []; GANA = [1.5]  # cuánto se mueve la página por cada punto que recorre el dedo
+U = ''; AN, AL = 402, 874; ULT = []; GANA = [1.5]; COMO = [0]  # cuánto se mueve la página por cada punto que recorre el dedo
 
 def dice(*a):
     t = f'{time.time() - T0:6.0f}  ' + ' '.join(str(x) for x in a); print(t, flush=True); DIARIO.write(t + '\n'); DIARIO.flush()
@@ -23,8 +23,8 @@ axe = lambda *a, t=90: sh(AXE, *a, '--udid', U, t=t)
 
 # ---------- mirar ----------
 def clave(t):
-    """El texto sin signos. La l, la i y el 1 valen lo mismo, y la o y el 0 también, porque al leer una captura se confunden"""
-    t = re.sub(r'[^a-z0-9$ ]', ' ', t.lower().replace('’', '').replace("'", '')); return re.sub(r'\s+', ' ', t).strip().translate(str.maketrans('l10', 'iio'))
+    """El texto sin signos. La l, la i y el 1 valen lo mismo, y la o y el 0 también, porque al leer una captura se confunden. A veces también lee letras rusas"""
+    t = re.sub(r'[^a-z0-9$ ]', ' ', t.lower().translate(str.maketrans('аеосрхукмнтвг', 'aeocpxykmhtbr', '’\''))); return re.sub(r'\s+', ' ', t).strip().translate(str.maketrans('l10', 'iio'))
 
 def esta(frase, k):
     """Si la frase está en ese texto, aunque al leer la captura se haya confundido alguna letra"""
@@ -71,24 +71,41 @@ ARRIBA, ABAJO = 120, 130  # lo que tapan la hora y la barra de la web arriba, y 
 def toca(x, y, que):
     """Un toque de verdad. Nunca sobre Submit, porque esta prueba no manda nada"""
     if any('submit' in o['k'] and abs(o['y'] - y) < 34 and abs(o['x'] - x) < o['w'] / 2 + 44 for o in ULT): raise RuntimeError(f'ahí está Submit y no se toca ({que})')
-    axe('tap', '-x', str(round(x)), '-y', str(round(y))); info['toques'] += 1; dice('toca', que, 'en', round(x), round(y)); time.sleep(.6)
+    dice('toca', que, 'en', round(x), round(y)); info['toques'] += 1
+    try: axe('tap', '-x', str(round(x)), '-y', str(round(y))); time.sleep(.6); return True
+    except Exception as e: info['toques cortados'] = info.get('toques cortados', 0) + 1; dice('el toque se cortó', str(e)[-150:])
+
+MODOS = [('--duration', '0.9'), ('--duration', '0.3'), None]  # en una Mac lenta AXe corta los gestos largos, así que después va uno corto y al final las flechas del teclado
+def desliza(n):
+    """Desliza por el borde derecho, donde no hay nada para tocar"""
+    m = MODOS[COMO[0]]; x = str(round(AN - 9)); c = AL * .5
+    if not m:
+        try: return axe('key-sequence', '--keycodes', ','.join(['81' if n > 0 else '82'] * max(1, round(abs(n) / 40))), t=150)
+        except Exception as e: return dice('las flechas se cortaron', str(e)[-150:])
+    try: axe('swipe', '--start-x', x, '--start-y', str(round(c + n / 2)), '--end-x', x, '--end-y', str(round(c - n / 2)), *m)
+    except Exception as e: COMO[0] += 1; GANA[0] = 2.5 if MODOS[COMO[0]] else 1; dice('el gesto se cortó', str(e)[-150:]); info['deslizar'] = ' '.join(MODOS[COMO[0]] or ['con las flechas'])
 
 def corre(d):
-    """Baja la página unos d puntos. Desliza por el borde derecho, donde no hay nada para tocar, y mide cuánto se movió de verdad para acertar en la próxima"""
-    antes = {o['k']: o['y'] for o in ULT if len(o['k']) > 6}; n = max(-AL * .45, min(AL * .45, d / GANA[0])); n = n if abs(n) > 24 else (24 if d >= 0 else -24); m = AL * .5
-    axe('swipe', '--start-x', str(round(AN - 9)), '--start-y', str(round(m + n / 2)), '--end-x', str(round(AN - 9)), '--end-y', str(round(m - n / 2)), '--duration', '0.9'); time.sleep(1.3)
-    fue = sorted(antes[o['k']] - o['y'] for o in ve() if o['k'] in antes); fue = fue[len(fue) // 2] if fue else None
-    if fue is not None and abs(n) > 60 and fue / n > .2: GANA[0] = max(.5, min(3, fue / n))
+    """Baja la página unos d puntos y mide cuánto se movió de verdad, para acertar en la próxima"""
+    antes = {o['k']: o['y'] for o in ULT if len(o['k']) > 6}; tocado = False
+    for i in range(5):
+        n = max(-AL * .45, min(AL * .45, d / GANA[0])); n = n if abs(n) > 24 else (24 if d >= 0 else -24)
+        modo = COMO[0]; desliza(n); time.sleep(1.5); fue = sorted(antes[o['k']] - o['y'] for o in ve() if o['k'] in antes); fue = fue[len(fue) // 2] if fue else None
+        if fue is None or abs(fue) > 4: break
+        if COMO[0] != modo: continue  # se cortó sin mover nada, va con el modo que sigue
+        if MODOS[modo] or tocado: break
+        tocado = True; toca(AN - 7, AL * .4, 'el borde, para que las flechas muevan la página')
+    if fue is not None and COMO[0] == modo and abs(n) > 40 and fue / n > .2: GANA[0] = max(.5, min(7, fue / n))
     dice('desliza', round(n), 'y se movió', fue if fue is None else round(fue)); return fue
 
 def busca(cual, que, aire=0):
     """Desliza hasta que lo que devuelve cual(textos) queda a la vista y se puede tocar. Primero hacia abajo, y si se termina la página, hacia arriba"""
     baja = True
-    for i in range(16):
+    for i in range(20):
         L = ULT if i else ve(); o = cual(L)
         if o and ARRIBA < o['y'] < AL - ABAJO - aire: return o
         fue = corre(o['y'] - (ARRIBA + 40 if aire else AL * .42) if o else AL * (.33 if baja else -.4))
-        if not o and baja and (i > 6 or (fue is not None and abs(fue) < 4)): baja = False
+        if not o and ((baja and i > 6) or (fue is not None and abs(fue) < 4)): baja = not baja
     raise RuntimeError(f'no se llegó a "{que}". Se leía: {lee(L)[:400]}')
 
 es = lambda o, t: o['k'] == clave(t) or o['k'].startswith(clave(t) + ' ')
@@ -121,8 +138,8 @@ def elige(preg, resp):
 def pasa(texto, sigue, nombre, mas=()):
     """Toca un botón y comprueba que aparezca lo que sigue. Si la pantalla nueva queda más arriba de lo que se ve, lo anota y la busca"""
     for i in range(3):
-        o = boton(texto, texto == 'Apply'); toca(o['x'], o['y'], texto); t = time.time()
-        while time.time() - t < 25:
+        o = boton(texto, texto == 'Apply'); llego = toca(o['x'], o['y'], texto); t = time.time()
+        while time.time() - t < (70 if llego else 15):
             L = ve(nombre); hay = any(esta(sigue, x['k']) for x in L) or clave(sigue) in ' '.join(x['k'] for x in L)
             if hay or any(esta(m, x['k']) for m in mas for x in L):
                 if i: info['repetidos'].append(f'{texto}, {i + 1} toques')
@@ -146,13 +163,17 @@ def campo(preg):
     return f
 def escribe(preg, valor, nombre):
     """Toca el campo, mira el teclado, se fija si la página se agrandó, escribe y cierra el teclado tocando afuera"""
-    d = info['teclado'][nombre] = {}
+    d = info['teclado'][nombre] = {}; escrito = False
     for i in range(3):
         busca(linea(preg), preg, aire=250); L = ULT; q = linea(preg)(L); c = campo(preg)(L); toca(c['x'], c['y'], f'el campo de {preg}'); time.sleep(2)
         L = ve(f'{nombre} teclado'); a = linea(preg)(L); d['abierto'] = teclado(L)
         d['agranda'] = round(a['w'] / q['w'], 2) if a else 'la pregunta quedó afuera'; d['el campo queda en'] = round(campo(preg)(L)['y']) if a else None
         if not d['abierto'] and i < 1: continue
-        axe('type', valor); time.sleep(1.5); L = ve(f'{nombre} escrito')
+        try:
+            if escrito: axe('key-combo', '--modifiers', '227', '--key', '4'); axe('key', '42')  # borra lo que haya quedado a medias
+            escrito = True; axe('type', valor)
+        except Exception as e: dice('se cortó al escribir', str(e)[-150:])
+        time.sleep(1.5); L = ve(f'{nombre} escrito')
         if any(clave(valor) == o['k'] for o in L): break
         if i == 2: info['fallas'].append(f'{nombre}: escribió "{valor}" y no se lee. Se leía: {lee(L)[:300]}')
     if i: info['repetidos'].append(f'el campo de {preg}, {i + 1} toques')
@@ -195,9 +216,6 @@ def toque_simple():
 
 def encuesta():
     abre('/s/ana-prue', 'Would you be interested', '3 encuesta')
-    for n, a in (('ui', ()), ('ui web', ('--agent', '--web'))):  # lo que ve el lector de pantalla, por si hace falta otra forma de encontrar las cosas
-        try: open(f'{OUT}/{n}.txt', 'w').write(axe('describe-ui', *a, t=60)[:60000])
-        except Exception as e: dice(n, e)
     elige('Would you be interested', 'Yes'); elige('Where do you study', 'FIU'); elige('Are you a woman', 'Yes'); ve('4 encuesta contestada')
     pasa('Next', 'When could you usually go', '5 encuesta segunda', ('None of these', 'What zip code')); elige('When could you', 'Midday (11 to 2)'); elige('When could you', 'Afternoons (2 to 5)')
     escribe('What zip code', '33174', '6 zip'); elige('If it cost about', 'Maybe'); ve('7 encuesta segunda contestada')
@@ -219,11 +237,8 @@ def abre_menu(boton_, n):
 def comparte(ruta, texto, boton_, link, n):
     abre(f'http://localhost:{PUERTO}{ruta}', texto, f'{n} final'); L = abre_menu(boton_, n); d = info['compartir'][n] = {'menú': lee(L)[:500]}
     a = [o for o in L if o['k'] == 'copy']
-    if a: toca(a[0]['x'], a[0]['y'], 'Copy en el menú'); time.sleep(2); d['copiado'] = sim('pbpaste', U, t=30)[:600]; d['trae el link'] = link in d['copiado']; ve(f'{n} después de copiar')
-    try:  # si el menú tiene Mensajes, se ve cómo le llegaría a la amiga
-        L = abre_menu('Send it to someone else' if a else boton_, n + ' otra vez'); m = [o for o in L if o['k'] == 'messages']
-        if m: toca(m[0]['x'], m[0]['y'] - 40, 'Messages en el menú'); time.sleep(6); d['en Mensajes'] = lee(ve(f'{n} en Mensajes'))[:500]
-    except Exception as e: dice('mensajes', e)
+    if not a: raise RuntimeError(f'el menú se abrió sin Copy. Se leía: {lee(L)[-300:]}')
+    toca(a[0]['x'], a[0]['y'] - 40, 'Copy en el menú'); time.sleep(3); d['copiado'] = sim('pbpaste', U, t=60)[:600]; d['trae el link'] = link in d['copiado']; d['después'] = lee(ve(f'{n} después de copiar'))[:300]
 
 def cargas():
     """Abre la encuesta varias veces y mira si en algún momento queda una parte en negro"""
