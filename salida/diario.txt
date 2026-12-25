@@ -1,0 +1,67 @@
+   528  teclado de la compu axe settings set --hardware-keyboard: Error: CoreDevice timed out during device info appearance.
+
+   528  prendido 26.5 CADACDFA-DFBD-44CD-A6DF-A9EB0B70BF15
+   528  axe v2.3.0-dirty
+   619  se lee 9:41 | sorella | Privacy | What happens with what you tell | us, and how to get it deleted. | S | What we ask for | The survey asks where you study, | when you could go, your zip code | and whether you'd join at the price | we have in mind. We only ask for | your name and one way to reach | you if y
+   619  == la postulación entera, sin mandarla
+   692  toca Apply en 196 355
+   752  toca FIU (Where do you study) en 72 474
+   833  toca Yes (Are you 18) en 74 672
+   974  desliza 186 y se movió 177
+   979  el gesto se cortó axe swipe --start-x 381: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1006  desliza 380 y se movió 91
+  1006  toca Yes (Are you authorized) en 73 639
+  1044  AXe estaba bloqueado, se borró el aviso
+  1047  el gesto se cortó axe swipe --start-x 381: Error: Device input is quarantined; nothing was sent. Check the simulator, then delete /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/axe-hid-5
+  1058  desliza 380 y se movió 261
+  1058  toca Next en 92 530
+  1136  toca el campo de First and last name en 109 193
+  1183  toca el campo de First and last name en 109 227
+  1260  toca afuera, para cerrar el teclado en 383 253
+  1288  toca Instagram (How should we) en 100 418
+  1306  toca el campo de Your Instagram username en 109 567
+  1335  toca afuera, para cerrar el teclado en 383 253
+  1358  toca Next en 93 285
+  1373  toca el campo de Who would you tell first en 110 305
+  1395  toca afuera, para cerrar el teclado en 383 253
+  1410  toca Yes (Would you make) en 74 494
+  1433  == la encuesta entera, sin mandarla
+  1465  toca Yes (Would you be interested) en 74 635
+  1494  desliza 293 y se movió 282
+  1494  toca FIU (Where do you study) en 71 550
+  1519  desliza 380 y se movió 370
+  1519  toca Yes (Are you a woman) en 73 427
+  1543  toca Next en 93 531
+  1560  toca Midday (11 to 2) (When could you) en 122 278
+  1574  toca Afternoons (2 to 5) (When could you) en 135 326
+  1588  toca el campo de What zip code en 110 632
+  1605  toca afuera, para cerrar el teclado en 383 253
+  1628  desliza 286 y se movió 276
+  1645  desliza 289 y se movió 278
+  1662  desliza 289 y se movió 277
+  1665  el gesto se cortó axe swipe --start-x 381: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1674  desliza 291 y se movió 129
+  1685  desliza 291 y se movió 15
+  1694  desliza 291 y se movió 0
+  1699  el gesto se cortó axe swipe --start-x 381: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1709  desliza -353 y se movió -211
+  1713  el gesto se cortó axe swipe --start-x 381: Error: Input stopped. Some input may have been sent; it was not repeated. Read the screen before trying again.
+
+  1721  desliza -353 y se movió -102
+  1735  desliza -353 y se movió -338
+  1746  desliza -352 y se movió -338
+  1746  toca Maybe (If it cost about) en 88 465
+  1766  toca Next en 91 569
+  1788  toca No, just count my answers (Want us to message) en 164 470
+  1816  == un toque lleva a embajadoras
+  1851  toca Become an ambassador en 195 512
+  1862  == compartir al terminar la postulación
+  1906  toca Share my link en 196 447
+  1934  toca Copy en el menú en 67 757
+  1947  == compartir al terminar la encuesta
+  1979  toca Send it to her en 196 285
+  1989  toca Copy en el menú en 67 757
+  2000  == dos cargas seguidas

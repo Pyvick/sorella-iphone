@@ -1,0 +1,116 @@
+{
+ "web": "https://trainwithsorella.pages.dev",
+ "equipo": "iPhone 17e",
+ "pasos": {
+  "la postulación entera, sin mandarla": true,
+  "la encuesta entera, sin mandarla": true,
+  "un toque lleva a embajadoras": true,
+  "compartir al terminar la postulación": true,
+  "compartir al terminar la encuesta": true,
+  "dos cargas seguidas": true
+ },
+ "fallas": [],
+ "repetidos": [
+  "el campo de First and last name, 2 toques"
+ ],
+ "negro": {
+  "0 primera vez": 0,
+  "10 postulacion": 0,
+  "11 postulacion segunda": 0,
+  "12 nombre teclado": 0.008,
+  "12 nombre escrito": 0.007,
+  "13 usuario teclado": 0.008,
+  "13 usuario escrito": 0.007,
+  "14 postulacion tercera": 0,
+  "15 a quien teclado": 0.008,
+  "15 a quien escrito": 0.007,
+  "16 postulacion lista para mandar": 0,
+  "3 encuesta": 0,
+  "4 encuesta contestada": 0,
+  "5 encuesta segunda": 0,
+  "6 zip teclado": 0.004,
+  "6 zip escrito": 0.004,
+  "7 encuesta segunda contestada": 0,
+  "8 encuesta tercera": 0,
+  "9 encuesta lista para mandar": 0,
+  "1 portada": 0,
+  "2 embajadoras": 0,
+  "17 candidata final": 0,
+  "17 candidata menu de compartir": 0.001,
+  "17 candidata después de copiar": 0,
+  "18 encuesta final": 0,
+  "18 encuesta menu de compartir": 0.0,
+  "18 encuesta después de copiar": 0,
+  "carga 1": [
+   "11s 1.00",
+   "18s 0.00",
+   "24s 0.00"
+  ],
+  "carga 2": [
+   "10s 0.00",
+   "22s 0.00",
+   "29s 0.00"
+  ]
+ },
+ "cargas": {
+  "/ambassadors": 58,
+  "/s/ana-prue": 23,
+  "/": 26,
+  "copia /ambassadors": 33,
+  "copia /s/ana-prue": 22
+ },
+ "teclado": {
+  "12 nombre": {
+   "abierto": true,
+   "agranda": 1.0,
+   "el campo queda en": 227,
+   "cierra": "tocando el borde"
+  },
+  "13 usuario": {
+   "abierto": true,
+   "agranda": 0.99,
+   "el campo queda en": 230,
+   "cierra": "tocando el borde"
+  },
+  "15 a quien": {
+   "abierto": true,
+   "agranda": 1.0,
+   "el campo queda en": 200,
+   "cierra": "tocando el borde"
+  },
+  "6 zip": {
+   "abierto": true,
+   "agranda": 1.0,
+   "el campo queda en": 196,
+   "cierra": "tocando el borde"
+  }
+ },
+ "compartir": {
+  "17 candidata": {
+   "menú": "9:41 | Got it, Ana. This is | your survey link | You wrote \"My roommate and my | dance team.\" Send it to them first, | one at a time if you can. Save your | big group chats for the week of | January 11, when everyone's back. | When a friend answers and | leaves her name, she counts | as yours if she joins. | Share my link | AI | Would you go to this with me? They're... | Reminders | More | Сору | Save to Files | oemna pard.",
+   "copiado": "Would you go to this with me? They’re trying to get a women-only gym near campus to do a student membership, and I’m applying to be one of their paid ambassadors. It takes a minute and it’d really help me. https://trainwithsorella.com/s/ana-prue",
+   "trae el link": true,
+   "después": "9:41 | Got it, Ana. This is | your survey link | You wrote \"My roommate and my | dance team.\" Send it to them first, | one at a time if you can. Save your | big group chats for the week of | January 11, when everyone's back. | When a friend answers and | leaves her name, she counts | as yours if she"
+  },
+  "18 encuesta": {
+   "menú": "9:41 | Done, thank you. | Who'd go with you? | We're counting the answers on | January 18. The area with the most | is where we'l try to get a gym first. | Send it to her | Would you go to this with me? | They're trying to get a | women-only gym near campus | to do a student membership and | need to know who'd join. It takes | a minute. trainwithsorella.com/ | AI | Would you go to this with me? They're... | Reminders | More | Сору | Save to Files",
+   "copiado": "Would you go to this with me? They’re trying to get a women-only gym near campus to do a student membership and need to know who’d join. It takes a minute. https://trainwithsorella.com/s/ana-prue/2",
+   "trae el link": true,
+   "después": "9:41 | Done, thank you. | Who'd go with you? | We're counting the answers on | January 18. The area with the most | is where we'l try to get a gym first. | Send it to someone else | Would you go to this with me? | They're trying to get a | women-only gym near campus | to do a student membership and "
+  }
+ },
+ "toques": 31,
+ "ios": "26.5",
+ "axe": "v2.3.0-dirty",
+ "arranca arriba": {
+  "10 postulacion": true,
+  "11 postulacion segunda": true,
+  "14 postulacion tercera": true,
+  "5 encuesta segunda": true,
+  "8 encuesta tercera": true,
+  "2 embajadoras": true
+ },
+ "gestos cortados": 5,
+ "desbloqueos": 1,
+ "minutos": 34.3
+}
