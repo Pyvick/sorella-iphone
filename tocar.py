@@ -9,17 +9,26 @@ EQUIPO, OUT = os.environ.get('EQUIPO', 'iPhone 17 Pro'), os.environ.get('SALIDA'
 LEER, PUERTO, E = os.environ.get('LEER', '/tmp/leer'), int(os.environ.get('PUERTO', 8765)), 3  # los tres equipos dibujan a 3 por punto
 os.makedirs(OUT, exist_ok=True); T0 = time.time(); DIARIO = open(f'{OUT}/diario.txt', 'w')
 info = {'web': WEB, 'equipo': EQUIPO, 'pasos': {}, 'fallas': [], 'repetidos': [], 'negro': {}, 'cargas': {}, 'teclado': {}, 'compartir': {}, 'toques': 0}
-U = ''; AN, AL = 402, 874; ULT = []; GANA = [1.5]; COMO = [0]  # cuánto se mueve la página por cada punto que recorre el dedo
+U = ''; AN, AL = 402, 874; ULT = []; GANA = [1.5]; DURA = ['0.9', '0.5']  # cuánto se mueve la página por cada punto que recorre el dedo
 
 def dice(*a):
     t = f'{time.time() - T0:6.0f}  ' + ' '.join(str(x) for x in a); print(t, flush=True); DIARIO.write(t + '\n'); DIARIO.flush()
 def sh(*a, t=240):
     r = sp.run(a, capture_output=True, text=True, timeout=t)
-    if r.returncode: raise RuntimeError(' '.join(os.path.basename(x) for x in a[:4]) + ': ' + (r.stderr or r.stdout)[-400:])
+    if r.returncode: raise RuntimeError(' '.join(os.path.basename(x) for x in a[:4]) + ': ' + (r.stderr or r.stdout)[-700:])
     return r.stdout
 sim = lambda *a, **k: sh('xcrun', 'simctl', *a, **k)
 AXE = shutil.which('axe') or next((f for f in glob.glob('/tmp/axe/**/axe', recursive=True) if os.access(f, os.X_OK) and os.path.isfile(f)), 'axe')
-axe = lambda *a, t=90: sh(AXE, *a, '--udid', U, t=t)
+def axe(*a, t=90):
+    """Le pide algo a AXe. Cuando un gesto se corta, AXe se bloquea hasta que alguien mire la pantalla y borre un aviso, y eso es lo que se hace acá"""
+    try: return sh(AXE, *a, '--udid', U, t=t)
+    except Exception as e:
+        for f in re.findall(r'/\S+quarantine\.json', str(e)) or glob.glob(os.path.join(os.environ.get('TMPDIR', '/tmp'), 'axe-hid-*', '*quarantine.json')):
+            if os.path.exists(f):
+                os.remove(f); info['desbloqueos'] = info.get('desbloqueos', 0) + 1; dice('AXe estaba bloqueado, se borró el aviso')
+                try: sh(AXE, 'touch', '-x', str(round(AN - 9)), '-y', str(round(AL * .5)), '--up', '--udid', U, t=60)  # por si quedó un dedo apoyado
+                except Exception as x: dice('levantar el dedo', str(x)[:120])
+        raise
 
 # ---------- mirar ----------
 def clave(t):
@@ -73,29 +82,23 @@ def toca(x, y, que):
     if any('submit' in o['k'] and abs(o['y'] - y) < 34 and abs(o['x'] - x) < o['w'] / 2 + 44 for o in ULT): raise RuntimeError(f'ahí está Submit y no se toca ({que})')
     dice('toca', que, 'en', round(x), round(y)); info['toques'] += 1
     try: axe('tap', '-x', str(round(x)), '-y', str(round(y))); time.sleep(.6); return True
-    except Exception as e: info['toques cortados'] = info.get('toques cortados', 0) + 1; dice('el toque se cortó', str(e)[-150:])
+    except Exception as e: info['toques cortados'] = info.get('toques cortados', 0) + 1; dice('el toque se cortó', str(e)[:170])
 
-MODOS = [('--duration', '0.9'), ('--duration', '0.3'), None]  # en una Mac lenta AXe corta los gestos largos, así que después va uno corto y al final las flechas del teclado
 def desliza(n):
-    """Desliza por el borde derecho, donde no hay nada para tocar"""
-    m = MODOS[COMO[0]]; x = str(round(AN - 9)); c = AL * .5
-    if not m:
-        try: return axe('key-sequence', '--keycodes', ','.join(['81' if n > 0 else '82'] * max(1, round(abs(n) / 40))), t=150)
-        except Exception as e: return dice('las flechas se cortaron', str(e)[-150:])
-    try: axe('swipe', '--start-x', x, '--start-y', str(round(c + n / 2)), '--end-x', x, '--end-y', str(round(c - n / 2)), *m)
-    except Exception as e: COMO[0] += 1; GANA[0] = 2.5 if MODOS[COMO[0]] else 1; dice('el gesto se cortó', str(e)[-150:]); info['deslizar'] = ' '.join(MODOS[COMO[0]] or ['con las flechas'])
+    """Desliza por el borde derecho, donde no hay nada para tocar. En una Mac lenta AXe a veces corta el gesto a la mitad, y la página igual se mueve un poco"""
+    x = str(round(AN - 9)); c = AL * .5
+    try: axe('swipe', '--start-x', x, '--start-y', str(round(c + n / 2)), '--end-x', x, '--end-y', str(round(c - n / 2)), '--duration', DURA[0]); return True
+    except Exception as e: DURA.reverse(); info['gestos cortados'] = info.get('gestos cortados', 0) + 1; dice('el gesto se cortó', str(e)[:170])
 
 def corre(d):
     """Baja la página unos d puntos y mide cuánto se movió de verdad, para acertar en la próxima"""
-    antes = {o['k']: o['y'] for o in ULT if len(o['k']) > 6}; tocado = False
-    for i in range(5):
-        n = max(-AL * .45, min(AL * .45, d / GANA[0])); n = n if abs(n) > 24 else (24 if d >= 0 else -24)
-        modo = COMO[0]; desliza(n); time.sleep(1.5); fue = sorted(antes[o['k']] - o['y'] for o in ve() if o['k'] in antes); fue = fue[len(fue) // 2] if fue else None
-        if fue is None or abs(fue) > 4: break
-        if COMO[0] != modo: continue  # se cortó sin mover nada, va con el modo que sigue
-        if MODOS[modo] or tocado: break
-        tocado = True; toca(AN - 7, AL * .4, 'el borde, para que las flechas muevan la página')
-    if fue is not None and COMO[0] == modo and abs(n) > 40 and fue / n > .2: GANA[0] = max(.5, min(7, fue / n))
+    antes = {o['k']: o['y'] for o in ULT if len(o['k']) > 6}
+    for i in range(6):
+        n = max(-AL * .45, min(AL * .45, d / GANA[0])); n = n if abs(n) > 24 else (24 if d >= 0 else -24); entero = desliza(n); time.sleep(1.5)
+        fue = sorted(antes[o['k']] - o['y'] for o in ve() if o['k'] in antes); fue = fue[len(fue) // 2] if fue else None
+        if entero or fue is None or abs(fue) > 4: break
+        fue = None  # se cortó sin mover nada, así que va de nuevo
+    if entero and fue is not None and abs(n) > 60 and fue / n > .2: GANA[0] = max(.5, min(3, fue / n))
     dice('desliza', round(n), 'y se movió', fue if fue is None else round(fue)); return fue
 
 def busca(cual, que, aire=0):
@@ -161,18 +164,18 @@ def campo(preg):
             if y + 8 < o['y'] < y + 40 and abs(o['x'] - o['w'] / 2 - izq) < 14: y = o['y']
         return {**q, 'x': izq + 60, 'y': y + 41}
     return f
-def escribe(preg, valor, nombre):
+def escribe(preg, valor, nombre, aire=60):
     """Toca el campo, mira el teclado, se fija si la página se agrandó, escribe y cierra el teclado tocando afuera"""
     d = info['teclado'][nombre] = {}; escrito = False
     for i in range(3):
-        busca(linea(preg), preg, aire=250); L = ULT; q = linea(preg)(L); c = campo(preg)(L); toca(c['x'], c['y'], f'el campo de {preg}'); time.sleep(2)
+        busca(linea(preg), preg, aire=aire); L = ULT; q = linea(preg)(L); c = campo(preg)(L); toca(c['x'], c['y'], f'el campo de {preg}'); time.sleep(2)
         L = ve(f'{nombre} teclado'); a = linea(preg)(L); d['abierto'] = teclado(L)
         d['agranda'] = round(a['w'] / q['w'], 2) if a else 'la pregunta quedó afuera'; d['el campo queda en'] = round(campo(preg)(L)['y']) if a else None
         if not d['abierto'] and i < 1: continue
         try:
             if escrito: axe('key-combo', '--modifiers', '227', '--key', '4'); axe('key', '42')  # borra lo que haya quedado a medias
             escrito = True; axe('type', valor)
-        except Exception as e: dice('se cortó al escribir', str(e)[-150:])
+        except Exception as e: dice('se cortó al escribir', str(e)[:170])
         time.sleep(1.5); L = ve(f'{nombre} escrito')
         if any(clave(valor) == o['k'] for o in L): break
         if i == 2: info['fallas'].append(f'{nombre}: escribió "{valor}" y no se lee. Se leía: {lee(L)[:300]}')
@@ -218,14 +221,14 @@ def encuesta():
     abre('/s/ana-prue', 'Would you be interested', '3 encuesta')
     elige('Would you be interested', 'Yes'); elige('Where do you study', 'FIU'); elige('Are you a woman', 'Yes'); ve('4 encuesta contestada')
     pasa('Next', 'When could you usually go', '5 encuesta segunda', ('None of these', 'What zip code')); elige('When could you', 'Midday (11 to 2)'); elige('When could you', 'Afternoons (2 to 5)')
-    escribe('What zip code', '33174', '6 zip'); elige('If it cost about', 'Maybe'); ve('7 encuesta segunda contestada')
+    escribe('What zip code', '33174', '6 zip', 180); elige('If it cost about', 'Maybe'); ve('7 encuesta segunda contestada')
     pasa('Next', 'Want us to message', '8 encuesta tercera', ('just count my answers', 'Yes, by email')); elige('Want us to message', 'No, just count my answers'); ve('9 encuesta lista para mandar')
 
 def postulacion():
     abre('/ambassadors', 'founder of Sorella'); pasa('Apply', 'Where do you study', '10 postulacion')
     elige('Where do you study', 'FIU'); elige('Are you 18', 'Yes'); elige('Are you authorized', 'Yes'); pasa('Next', 'First and last name', '11 postulacion segunda', ('How should we reach', 'only use it for this'))
     escribe('First and last name', 'Ana Prueba', '12 nombre'); elige('How should we', 'Instagram'); escribe('Your Instagram username', 'ana.prueba', '13 usuario')
-    pasa('Next', 'Who would you tell first', '14 postulacion tercera', ('Would you make videos', 'Maybe later')); escribe('Who would you tell first', 'My roommate', '15 a quien'); elige('Would you make', 'Yes'); espera('Got one we can see', 20); ve('16 postulacion lista para mandar')
+    pasa('Next', 'Who would you tell first', '14 postulacion tercera', ('Would you make videos', 'Maybe later')); escribe('Who would you tell first', 'My roommate', '15 a quien', 180); elige('Would you make', 'Yes'); espera('Got one we can see', 20); ve('16 postulacion lista para mandar')
 
 MENU = [clave(x) for x in ('Copy', 'Messages', 'AirDrop', 'Reminders', 'Mail', 'Save to Files', 'Notes', 'Add to', 'Options', 'News', 'More', 'Edit Actions', 'View More')]
 def abre_menu(boton_, n):
