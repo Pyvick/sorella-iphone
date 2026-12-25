@@ -1,0 +1,1000 @@
+{
+ "web": "https://trainwithsorella.pages.dev",
+ "motor": "webkit",
+ "version": "27.2",
+ "402": {
+  "fallas": [],
+  "consola": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "01-portada": {
+   "ruta": "/",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "02-embajadoras": {
+   "ruta": "/ambassadors",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4885,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "03-encuesta": {
+   "ruta": "/survey",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    414,
+    787
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "04-privacidad": {
+   "ruta": "/privacy",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "05-no-existe": {
+   "ruta": "/nada",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "06-paso": {
+   "ruta": "/ambassadors",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4885,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "07-apply": {
+   "ruta": "/ambassadors",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    301,
+    771
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "08-postulacion-2": {
+   "ruta": "/ambassadors",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -30,
+    526
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "08-postulacion-3": {
+   "ruta": "/ambassadors",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -30,
+    1016
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "09-final-embajadora": {
+   "ruta": "/ambassadors",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    1387
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "11-encuesta-2": {
+   "ruta": "/s/ana-prue",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -20,
+    978
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "12-final-encuesta": {
+   "ruta": "/s/ana-prue/2",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    825
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "link que manda": "trainwithsorella.com/s/ana-prue/2",
+  "12-final-duda": {
+   "ruta": "/s/ana-prue/2",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    1076
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "13-club": {
+   "ruta": "/ambassadors",
+   "ancho": 402,
+   "alto": 681,
+   "visible": 681,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4885,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": "fiu-rugby"
+  },
+  "cuadros que cambian": [
+   0
+  ],
+  "16-mac-portada": {
+   "ruta": "/",
+   "ancho": 1440,
+   "alto": 820,
+   "visible": 820,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "16-mac-embajadoras": {
+   "ruta": "/ambassadors",
+   "ancho": 1440,
+   "alto": 820,
+   "visible": 820,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    3825,
+    745
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "16-mac-encuesta": {
+   "ruta": "/survey",
+   "ancho": 1440,
+   "alto": 820,
+   "visible": 820,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    530,
+    817
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  }
+ },
+ "440": {
+  "fallas": [],
+  "consola": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "01-portada": {
+   "ruta": "/",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "02-embajadoras": {
+   "ruta": "/ambassadors",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4685,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "03-encuesta": {
+   "ruta": "/survey",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    416,
+    787
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "04-privacidad": {
+   "ruta": "/privacy",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "05-no-existe": {
+   "ruta": "/nada",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "06-paso": {
+   "ruta": "/ambassadors",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4685,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "07-apply": {
+   "ruta": "/ambassadors",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    301,
+    771
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "08-postulacion-2": {
+   "ruta": "/ambassadors",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -30,
+    526
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "08-postulacion-3": {
+   "ruta": "/ambassadors",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -30,
+    1016
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "09-final-embajadora": {
+   "ruta": "/ambassadors",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    1309
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "11-encuesta-2": {
+   "ruta": "/s/ana-prue",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    14,
+    978
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "12-final-encuesta": {
+   "ruta": "/s/ana-prue/2",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    773
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "link que manda": "trainwithsorella.com/s/ana-prue/2",
+  "12-final-duda": {
+   "ruta": "/s/ana-prue/2",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    997
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "13-club": {
+   "ruta": "/ambassadors",
+   "ancho": 440,
+   "alto": 763,
+   "visible": 763,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4685,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": "fiu-rugby"
+  }
+ },
+ "390": {
+  "fallas": [],
+  "consola": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "01-portada": {
+   "ruta": "/",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "02-embajadoras": {
+   "ruta": "/ambassadors",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4954,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "03-encuesta": {
+   "ruta": "/survey",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    411,
+    787
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "04-privacidad": {
+   "ruta": "/privacy",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "05-no-existe": {
+   "ruta": "/nada",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "06-paso": {
+   "ruta": "/ambassadors",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4954,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "07-apply": {
+   "ruta": "/ambassadors",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    301,
+    771
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "08-postulacion-2": {
+   "ruta": "/ambassadors",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -30,
+    526
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "08-postulacion-3": {
+   "ruta": "/ambassadors",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -30,
+    1040
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "09-final-embajadora": {
+   "ruta": "/ambassadors",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    1410
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "11-encuesta-2": {
+   "ruta": "/s/ana-prue",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -20,
+    978
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "12-final-encuesta": {
+   "ruta": "/s/ana-prue/2",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    825
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "link que manda": "trainwithsorella.com/s/ana-prue/2",
+  "12-final-duda": {
+   "ruta": "/s/ana-prue/2",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    1103
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "13-club": {
+   "ruta": "/ambassadors",
+   "ancho": 390,
+   "alto": 664,
+   "visible": 664,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    4954,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": "fiu-rugby"
+  }
+ },
+ "375": {
+  "fallas": [],
+  "consola": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "01-portada": {
+   "ruta": "/",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "02-embajadoras": {
+   "ruta": "/ambassadors",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    5154,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "03-encuesta": {
+   "ruta": "/survey",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    407,
+    787
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "04-privacidad": {
+   "ruta": "/privacy",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "05-no-existe": {
+   "ruta": "/nada",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": null,
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "06-paso": {
+   "ruta": "/ambassadors",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    5154,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "07-apply": {
+   "ruta": "/ambassadors",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    328,
+    771
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "08-postulacion-2": {
+   "ruta": "/ambassadors",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -30,
+    526
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "08-postulacion-3": {
+   "ruta": "/ambassadors",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -30,
+    1040
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "09-final-embajadora": {
+   "ruta": "/ambassadors",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    1543
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "11-encuesta-2": {
+   "ruta": "/s/ana-prue",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    -20,
+    978
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "12-final-encuesta": {
+   "ruta": "/s/ana-prue/2",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    876
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "link que manda": "trainwithsorella.com/s/ana-prue/2",
+  "12-final-duda": {
+   "ruta": "/s/ana-prue/2",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    20,
+    1127
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": null
+  },
+  "13-club": {
+   "ruta": "/ambassadors",
+   "ancho": 375,
+   "alto": 629,
+   "visible": 629,
+   "zoom": 1,
+   "sobra": 0,
+   "letra": true,
+   "formulario": [
+    5154,
+    747
+   ],
+   "seSalen": [],
+   "compartir": false,
+   "transicion": true,
+   "club": "fiu-rugby"
+  }
+ }
+}
